@@ -1,0 +1,71 @@
+name: Build and release
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.rid }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-x64
+            runner: windows-latest
+            archive: zip
+          - rid: linux-x64
+            runner: ubuntu-latest
+            archive: tar.gz
+          - rid: osx-x64
+            runner: macos-15-intel
+            archive: tar.gz
+          - rid: osx-arm64
+            runner: macos-latest
+            archive: tar.gz
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish self-contained application
+        run: dotnet publish EHMS.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o publish/${{ matrix.rid }}
+      - name: Package Windows build
+        if: matrix.archive == 'zip'
+        shell: pwsh
+        run: Compress-Archive -Path 'publish/${{ matrix.rid }}/*' -DestinationPath 'EHMS-${{ github.run_number }}-${{ matrix.rid }}.zip'
+      - name: Package Unix build
+        if: matrix.archive == 'tar.gz'
+        run: tar -czf EHMS-${{ github.run_number }}-${{ matrix.rid }}.tar.gz -C publish/${{ matrix.rid }} .
+      - name: Upload release package
+        uses: actions/upload-artifact@v4
+        with:
+          name: EHMS-${{ github.run_number }}-${{ matrix.rid }}
+          path: EHMS-${{ github.run_number }}-${{ matrix.rid }}.${{ matrix.archive }}
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publish GitHub Release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download platform packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Create release and upload packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: v0.1.${{ github.run_number }}
+        run: gh release create "$RELEASE_TAG" release-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$RELEASE_TAG" --notes "EHMS self-contained desktop release. See the repository README for supported platforms and setup."

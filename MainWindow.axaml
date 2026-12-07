@@ -1,0 +1,126 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Ehms.MainWindow"
+        Title="EHMS · Eloquence Hosting"
+        Width="1440" Height="920" MinWidth="1120" MinHeight="720"
+        Icon="/Assets/EHMS.ico"
+        Background="#F3EEE7" WindowStartupLocation="CenterScreen">
+  <Grid ColumnDefinitions="248,*">
+    <Border Name="Sidebar" Grid.Column="0" Background="#241B15">
+      <DockPanel Margin="16,22,16,16">
+        <StackPanel DockPanel.Dock="Top" Spacing="25">
+          <Grid ColumnDefinitions="38,*" Margin="4,1,0,9">
+            <Border Width="36" Height="36" CornerRadius="10" Background="#E3D0BC" VerticalAlignment="Center">
+              <TextBlock Text="e" FontSize="25" FontWeight="Bold" Foreground="#68452E" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-3,0,0" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+              <TextBlock Name="BrandWordmark" Text="eloquence" Foreground="White" FontSize="16" FontWeight="SemiBold" />
+              <TextBlock Name="BrandSubtitle" Text="HOSTING OPERATIONS" Foreground="#8190A5" FontSize="9" />
+            </StackPanel>
+          </Grid>
+          <StackPanel Spacing="4">
+            <TextBlock Name="WorkspaceLabel" Text="WORKSPACE" Foreground="#738198" FontSize="10" FontWeight="SemiBold" Margin="13,0,0,7" />
+            <Button Classes="nav" Content="Overview" Tag="Overview" Click="Navigate_Click" Background="#3C2C21" Foreground="White" />
+            <Button Classes="nav" Content="Clients" Tag="Clients" Click="Navigate_Click" />
+            <Button Classes="nav" Content="Orders" Tag="Orders" Click="Navigate_Click" />
+            <Button Classes="nav" Content="Services" Tag="Services" Click="Navigate_Click" />
+            <Button Classes="nav" Content="Billing" Tag="Billing" Click="Navigate_Click" />
+            <Button Classes="nav" Content="Support" Tag="Support" Click="Navigate_Click" />
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Name="OperationsLabel" Text="OPERATIONS" Foreground="#738198" FontSize="10" FontWeight="SemiBold" Margin="13,0,0,7" />
+            <Button Classes="nav" Content="Infrastructure" Tag="Infrastructure" Click="Navigate_Click" />
+            <Button Classes="nav" Content="Products" Tag="Products" Click="Navigate_Click" />
+            <Button Classes="nav" Content="Audit log" Tag="Audit log" Click="Navigate_Click" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Spacing="14">
+          <Grid ColumnDefinitions="44,*" Margin="3,0">
+            <Button Name="AvatarButton" Classes="avatar" Width="34" Height="34" Click="Avatar_Click" ToolTip.Tip="Change profile photo">
+              <Border Width="34" Height="34" CornerRadius="17" Background="#D7E5F0" ClipToBounds="True">
+                <Grid>
+                  <TextBlock Name="AvatarInitials" Text="AM" FontSize="11" FontWeight="Bold" Foreground="#68452E" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  <Image Name="AvatarImage" IsVisible="False" Stretch="UniformToFill" />
+                </Grid>
+              </Border>
+            </Button>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2"><TextBlock Name="UserName" Text="Alexandru Marin" Foreground="White" FontSize="12" FontWeight="SemiBold" /><TextBlock Name="AdminRole" Text="Administrator" Foreground="#8E9BAE" FontSize="10" /></StackPanel>
+          </Grid>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="66,*">
+      <Border Grid.Row="0" Background="#F9F5EF" BorderBrush="#E7EBEF" BorderThickness="0,0,0,1">
+        <Grid ColumnDefinitions="*,Auto,Auto" Margin="30,0">
+          <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+            <TextBlock Text="Workspace" Foreground="#8B96A5" FontSize="12" />
+            <TextBlock Text="/" Foreground="#C2CAD3" FontSize="12" />
+            <TextBlock Name="Breadcrumb" Text="Overview" FontSize="12" FontWeight="SemiBold" />
+          </StackPanel>
+          <ComboBox Name="LanguageBox" Classes="language" Grid.Column="1" Width="92" SelectedIndex="0" VerticalAlignment="Center" SelectionChanged="Language_Changed">
+            <ComboBoxItem Tag="en"><TextBlock Text="EN" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="ro"><TextBlock Text="RO" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="de"><TextBlock Text="DE" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="es"><TextBlock Text="ES" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="fr"><TextBlock Text="FR" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="it"><TextBlock Text="IT" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="pt"><TextBlock Text="PT" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="pl"><TextBlock Text="PL" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="tr"><TextBlock Text="TR" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="nl"><TextBlock Text="NL" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="uk"><TextBlock Text="UK" Foreground="White" /></ComboBoxItem>
+            <ComboBoxItem Tag="ru"><TextBlock Text="RU" Foreground="White" /></ComboBoxItem>
+          </ComboBox>
+          <Button Name="ThemeButton" Grid.Column="2" Classes="quiet theme-toggle" Content="🌙" ToolTip.Tip="Switch theme" VerticalAlignment="Center" Click="Theme_Click" />
+        </Grid>
+      </Border>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <Grid Margin="30,26,30,34">
+          <StackPanel Name="Dashboard" Spacing="22">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="5"><TextBlock Classes="page-title" Text="Good morning, Alexandru" /><TextBlock Text="Here’s what’s happening across your hosting business today." Foreground="#778394" FontSize="13" /></StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center"><Button Classes="quiet" Content="Export report" /><Button Classes="primary" Content="＋  New order" Click="NewOrder_Click" /></StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="*,*,*,*">
+              <Border Classes="metric" Background="#F9F5EF" BorderBrush="#E7EBEF" BorderThickness="1" CornerRadius="8" Padding="17"><StackPanel Spacing="12"><Grid ColumnDefinitions="*,Auto"><TextBlock Text="Monthly recurring revenue" FontSize="11" Foreground="#758194" /><Border Grid.Column="1" Background="#E9F5F0" CornerRadius="5" Padding="7,4"><TextBlock Text="MRR" Foreground="#26745C" FontSize="9" FontWeight="Bold" /></Border></Grid><TextBlock Name="MrrValue" Text="€24,680" FontSize="25" FontWeight="SemiBold"/><StackPanel Name="MrrTrend" Orientation="Horizontal" Spacing="5"><TextBlock Text="↑ 8.2%" Foreground="#278060" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="vs last month" Foreground="#8993A1" FontSize="11"/></StackPanel></StackPanel></Border>
+              <Border Grid.Column="1" Classes="metric" Background="#F9F5EF" BorderBrush="#E7EBEF" BorderThickness="1" CornerRadius="8" Padding="17"><StackPanel Spacing="12"><Grid ColumnDefinitions="*,Auto"><TextBlock Text="Active services" FontSize="11" Foreground="#758194" /><Border Grid.Column="1" Background="#EDF2FA" CornerRadius="5" Padding="7,4"><TextBlock Text="LIVE" Foreground="#8B6A50" FontSize="9" FontWeight="Bold" /></Border></Grid><TextBlock Name="ActiveServicesValue" Text="1,284" FontSize="25" FontWeight="SemiBold"/><StackPanel Name="ServiceTrend" Orientation="Horizontal" Spacing="5"><TextBlock Text="↑ 34" Foreground="#278060" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="this month" Foreground="#8993A1" FontSize="11"/></StackPanel></StackPanel></Border>
+              <Border Grid.Column="2" Classes="metric" Background="#F9F5EF" BorderBrush="#E7EBEF" BorderThickness="1" CornerRadius="8" Padding="17"><StackPanel Spacing="12"><Grid ColumnDefinitions="*,Auto"><TextBlock Text="Open tickets" FontSize="11" Foreground="#758194" /><Border Grid.Column="1" Background="#FFF3E8" CornerRadius="5" Padding="7,4"><TextBlock Text="NEEDS ATTENTION" Foreground="#A66526" FontSize="8" FontWeight="Bold" /></Border></Grid><TextBlock Name="OpenTicketsValue" Text="18" FontSize="25" FontWeight="SemiBold"/><StackPanel Name="TicketTrend" Orientation="Horizontal" Spacing="5"><TextBlock Text="6 high priority" Foreground="#B16C36" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="·" Foreground="#8993A1"/><TextBlock Text="3 unassigned" Foreground="#8993A1" FontSize="11"/></StackPanel></StackPanel></Border>
+              <Border Grid.Column="3" Classes="metric" Background="#F9F5EF" BorderBrush="#E7EBEF" BorderThickness="1" CornerRadius="8" Padding="17"><StackPanel Spacing="12"><Grid ColumnDefinitions="*,Auto"><TextBlock Text="Pending invoices" FontSize="11" Foreground="#758194" /><Border Grid.Column="1" Background="#F2EEFA" CornerRadius="5" Padding="7,4"><TextBlock Text="OVERDUE" Foreground="#8B6A50" FontSize="9" FontWeight="Bold" /></Border></Grid><TextBlock Name="PendingInvoicesValue" Text="€3,420" FontSize="25" FontWeight="SemiBold"/><StackPanel Name="InvoiceTrend" Orientation="Horizontal" Spacing="5"><TextBlock Text="12 invoices" Foreground="#8993A1" FontSize="11"/><TextBlock Text="·" Foreground="#8993A1"/><TextBlock Text="4 overdue" Foreground="#B66060" FontSize="11"/></StackPanel></StackPanel></Border>
+            </Grid>
+            <Grid Name="DashboardCharts" ColumnDefinitions="1.55*,*">
+              <Border Background="#F9F5EF" BorderBrush="#E7EBEF" BorderThickness="1" CornerRadius="8" Padding="18,17,18,14">
+                <StackPanel Spacing="16"><Grid ColumnDefinitions="*,Auto"><StackPanel Spacing="3"><TextBlock Text="Revenue overview" FontSize="14" FontWeight="SemiBold"/><TextBlock Text="Recurring revenue across the last 6 months" FontSize="11" Foreground="#8993A1"/></StackPanel><Button Grid.Column="1" Classes="quiet" Content="Last 6 months  ▾" FontSize="10" Padding="9,6"/></Grid>
+                  <Grid ColumnDefinitions="34,*,34" Height="150"><StackPanel Grid.Column="0" VerticalAlignment="Stretch" HorizontalAlignment="Right" Margin="0,3,7,24" Spacing="0"><TextBlock Text="€30k" Foreground="#9AA3AF" FontSize="9"/><TextBlock Text="€20k" Foreground="#9AA3AF" FontSize="9" Margin="0,24,0,0"/><TextBlock Text="€10k" Foreground="#9AA3AF" FontSize="9" Margin="0,24,0,0"/><TextBlock Text="€0" Foreground="#9AA3AF" FontSize="9" Margin="0,24,0,0"/></StackPanel>
+                  <Grid Grid.Column="1" RowDefinitions="*,*,*,Auto" Margin="2,0,2,0"><Border Grid.Row="0" BorderBrush="#EEF1F4" BorderThickness="0,0,0,1"/><Border Grid.Row="1" BorderBrush="#EEF1F4" BorderThickness="0,0,0,1"/><Border Grid.Row="2" BorderBrush="#EEF1F4" BorderThickness="0,0,0,1"/><Grid Grid.Row="0" Grid.RowSpan="3" ColumnDefinitions="*,*,*,*,*,*" VerticalAlignment="Bottom" Height="115" Margin="8,0,8,1"><Border Grid.Column="0" Width="20" Height="51" VerticalAlignment="Bottom" Background="#D3BBA9" CornerRadius="4,4,0,0"/><Border Grid.Column="1" Width="20" Height="62" VerticalAlignment="Bottom" Background="#D3BBA9" CornerRadius="4,4,0,0"/><Border Grid.Column="2" Width="20" Height="58" VerticalAlignment="Bottom" Background="#D3BBA9" CornerRadius="4,4,0,0"/><Border Grid.Column="3" Width="20" Height="76" VerticalAlignment="Bottom" Background="#D3BBA9" CornerRadius="4,4,0,0"/><Border Grid.Column="4" Width="20" Height="82" VerticalAlignment="Bottom" Background="#D3BBA9" CornerRadius="4,4,0,0"/><Border Grid.Column="5" Width="20" Height="101" VerticalAlignment="Bottom" Background="#805437" CornerRadius="4,4,0,0"/></Grid><Grid Grid.Row="3" ColumnDefinitions="*,*,*,*,*,*" Margin="0,5,0,0"><TextBlock Text="Jul" Foreground="#8993A1" FontSize="10" HorizontalAlignment="Center"/><TextBlock Grid.Column="1" Text="Aug" Foreground="#8993A1" FontSize="10" HorizontalAlignment="Center"/><TextBlock Grid.Column="2" Text="Sep" Foreground="#8993A1" FontSize="10" HorizontalAlignment="Center"/><TextBlock Grid.Column="3" Text="Oct" Foreground="#8993A1" FontSize="10" HorizontalAlignment="Center"/><TextBlock Grid.Column="4" Text="Nov" Foreground="#8993A1" FontSize="10" HorizontalAlignment="Center"/><TextBlock Grid.Column="5" Text="Dec" Foreground="#805437" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center"/></Grid></Grid><StackPanel Grid.Column="2" Margin="0,0,0,24" Spacing="34"><TextBlock Text=""/><TextBlock Text=""/><TextBlock Text=""/></StackPanel></Grid>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="1" Background="#F9F5EF" BorderBrush="#E7EBEF" BorderThickness="1" CornerRadius="8" Padding="18">
+                <StackPanel Spacing="14"><Grid ColumnDefinitions="*,Auto"><StackPanel Spacing="3"><TextBlock Text="Service distribution" FontSize="14" FontWeight="SemiBold"/><TextBlock Text="By product type" FontSize="11" Foreground="#8993A1"/></StackPanel><TextBlock Grid.Column="1" Text="This month" FontSize="10" Foreground="#8993A1" VerticalAlignment="Center"/></Grid>
+                  <Grid ColumnDefinitions="115,*" Margin="0,7,0,4"><Grid Width="110" Height="110"><Ellipse Stroke="#805437" StrokeThickness="12"/><Ellipse Width="68" Height="68" Fill="#F9F5EF" HorizontalAlignment="Center" VerticalAlignment="Center"/><StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="0"><TextBlock Text="1,284" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/><TextBlock Text="services" FontSize="9" Foreground="#8993A1"/></StackPanel></Grid>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="12"><Grid ColumnDefinitions="9,*,Auto"><Ellipse Width="7" Height="7" Fill="#805437"/><TextBlock Grid.Column="1" Text="Web hosting" FontSize="11" Foreground="#647083" Margin="8,0,0,0"/><TextBlock Grid.Column="2" Text="52%" FontSize="11" FontWeight="SemiBold"/></Grid><Grid ColumnDefinitions="9,*,Auto"><Ellipse Width="7" Height="7" Fill="#BB9577"/><TextBlock Grid.Column="1" Text="VPS" FontSize="11" Foreground="#647083" Margin="8,0,0,0"/><TextBlock Grid.Column="2" Text="28%" FontSize="11" FontWeight="SemiBold"/></Grid><Grid ColumnDefinitions="9,*,Auto"><Ellipse Width="7" Height="7" Fill="#D3BBA9"/><TextBlock Grid.Column="1" Text="Domains &amp; other" FontSize="11" Foreground="#647083" Margin="8,0,0,0"/><TextBlock Grid.Column="2" Text="20%" FontSize="11" FontWeight="SemiBold"/></Grid></StackPanel>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Border Background="#F9F5EF" BorderBrush="#E7EBEF" BorderThickness="1" CornerRadius="8">
+              <StackPanel><Grid ColumnDefinitions="*,Auto" Margin="18,16"><StackPanel Spacing="3"><TextBlock Text="Recent orders" FontSize="14" FontWeight="SemiBold"/><TextBlock Text="The latest activity across your account" FontSize="11" Foreground="#8993A1"/></StackPanel><Button Grid.Column="1" Classes="quiet" Content="View all orders →" FontSize="10" Padding="10,6" Tag="Orders" Click="Navigate_Click"/></Grid>
+                <Border Background="#F8F9FA" Padding="18,9"><Grid ColumnDefinitions="1.25*,1.4*,1*,1*,1*,.8*"><TextBlock Text="ORDER"/><TextBlock Grid.Column="1" Text="CLIENT"/><TextBlock Grid.Column="2" Text="PRODUCT"/><TextBlock Grid.Column="3" Text="DATE"/><TextBlock Grid.Column="4" Text="AMOUNT"/><TextBlock Grid.Column="5" Text="STATUS"/></Grid></Border>
+                <Border Height="1" Background="#EDF0F2"/><StackPanel Name="OrderRows" />
+              </StackPanel>
+            </Border>
+            <Grid Name="DemoNotices" ColumnDefinitions="*,*,*">
+              <Border Background="#EEF5F2" CornerRadius="7" Padding="14"><Grid ColumnDefinitions="8,*"><Border Width="3" Background="#3F9B75" CornerRadius="2"/><StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="3"><TextBlock Text="Renewals due soon" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="24 services renew in the next 7 days" FontSize="10" Foreground="#68786F"/></StackPanel></Grid></Border>
+              <Border Grid.Column="1" Background="#FBF3E9" CornerRadius="7" Padding="14"><Grid ColumnDefinitions="8,*"><Border Width="3" Background="#CE9250" CornerRadius="2"/><StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="3"><TextBlock Text="Unassigned tickets" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="3 tickets are waiting for an owner" FontSize="10" Foreground="#837665"/></StackPanel></Grid></Border>
+              <Border Grid.Column="2" Background="#EFF2F8" CornerRadius="7" Padding="14"><Grid ColumnDefinitions="8,*"><Border Width="3" Background="#8B6A50" CornerRadius="2"/><StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="3"><TextBlock Text="Infrastructure" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="8 servers healthy · 1 at capacity" FontSize="10" Foreground="#727B89"/></StackPanel></Grid></Border>
+            </Grid>
+          </StackPanel>
+          <StackPanel Name="ModulePage" IsVisible="False" Spacing="18" />
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>
+
+
+

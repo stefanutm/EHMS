@@ -1,0 +1,91 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fluent="using:Avalonia.Themes.Fluent"
+             x:Class="Ehms.App"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <fluent:ColorPaletteResources x:Key="Light" Accent="#805437" RegionColor="#F3EEE7" />
+        <fluent:ColorPaletteResources x:Key="Dark" Accent="#A16A43" RegionColor="#241A14" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="TextBlock">
+      <Setter Property="FontFamily" Value="Inter" />
+      <Setter Property="Foreground" Value="#18212F" />
+    </Style>
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#AAB5C5" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="14,11" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Margin" Value="0,2" />
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+      <Setter Property="Background" Value="#946443" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.primary:pressed">
+      <Setter Property="Background" Value="#70482F" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.quiet:pointerover">
+      <Setter Property="Background" Value="#EFE5D9" />
+      <Setter Property="Foreground" Value="#553821" />
+      <Setter Property="BorderBrush" Value="#CDB9A5" />
+    </Style>
+    <Style Selector="Button.quiet:pressed">
+      <Setter Property="Background" Value="#E7D7C6" />
+      <Setter Property="Foreground" Value="#553821" />
+      <Setter Property="BorderBrush" Value="#B99D82" />
+    </Style>
+    <Style Selector="Button.avatar">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="17" />
+    </Style>
+    <Style Selector="Button.avatar:pointerover">
+      <Setter Property="Background" Value="#3C2C21" />
+    </Style>
+    <Style Selector="Button.theme-toggle">
+      <Setter Property="Width" Value="42" />
+      <Setter Property="Height" Value="38" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="FontSize" Value="18" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#805437" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="14,9" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="ComboBox.language">
+      <Setter Property="Foreground" Value="#18212F" />
+      <Setter Property="Background" Value="#F9F5EF" />
+      <Setter Property="BorderBrush" Value="#D9E0E7" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="ComboBox.language ComboBoxItem">
+      <Setter Property="Foreground" Value="#18212F" />
+    </Style>
+    <Style Selector="Button.quiet">
+      <Setter Property="Background" Value="#F9F5EF" />
+      <Setter Property="Foreground" Value="#344054" />
+      <Setter Property="BorderBrush" Value="#D9E0E7" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="12,8" />
+    </Style>
+    <Style Selector="TextBlock.page-title">
+      <Setter Property="FontFamily" Value="avares://EHMS/Assets/Fonts#Source Serif 4" />
+      <Setter Property="FontStyle" Value="Italic" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="FontSize" Value="27" />
+    </Style>
+  </Application.Styles>
+</Application>
+
