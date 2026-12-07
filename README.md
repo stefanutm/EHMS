@@ -52,6 +52,36 @@ dotnet publish EHMS.csproj -c Release -r win-x64 --self-contained true -p:Publis
 
 Replace `win-x64` with `linux-x64`, `osx-x64` or `osx-arm64` for the other release targets.
 
+## Docker on Linux
+
+The Docker image packages the Linux x64 desktop application. EHMS is not a web service: the container needs access to a Linux X11 display, and its `/ehms-data` volume stores preferences, audit events, attachments and profile data. Windows and macOS users should use the native release packages.
+
+Build the image on a Linux host (the UID/GID arguments keep the mounted X11 authorization file and data volume accessible to the current user):
+
+```sh
+docker build --platform linux/amd64 \
+  --build-arg APP_UID="$(id -u)" \
+  --build-arg APP_GID="$(id -g)" \
+  -t ehms:local .
+```
+
+Run the desktop interface through the host X11 server:
+
+```sh
+XAUTHORITY_FILE="${XAUTHORITY:-$HOME/.Xauthority}"
+docker run --rm -it --platform linux/amd64 \
+  -e DISPLAY="$DISPLAY" \
+  -e XAUTHORITY=/tmp/.Xauthority \
+  -v "$XAUTHORITY_FILE:/tmp/.Xauthority:ro" \
+  -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+  -v ehms-data:/ehms-data \
+  -e EHMS_DB_CONNECTION \
+  --add-host=host.docker.internal:host-gateway \
+  ehms:local
+```
+
+When connecting to MySQL on the host, use `host.docker.internal` as the server name in `EHMS_DB_CONNECTION`. Keep credentials outside the image. Database access remains read-only; without a reachable database, the application uses sample data. X11 forwarding exposes the host display to the container, so run the image only in an environment where that access is acceptable.
+
 ## Database connection
 
 EHMS reads its optional connection string from `%APPDATA%/EHMS/appsettings.json` on Windows, or the equivalent application data directory on Linux/macOS:
