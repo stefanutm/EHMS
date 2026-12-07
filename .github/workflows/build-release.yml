@@ -27,7 +27,7 @@ jobs:
             runner: macos-15-intel
             archive: tar.gz
           - rid: osx-arm64
-            runner: macos-latest
+            runner: macos-15-intel
             archive: tar.gz
     steps:
       - name: Check out source
